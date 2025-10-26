@@ -1,0 +1,146 @@
+/* Reset básico para eliminar margens e paddings padrão */
+        * {
+            box-sizing: border-box; /* Considera borda e padding no cálculo do tamanho */
+            margin: 0; /* Remove margens padrão */
+            padding: 0; /* Remove paddings padrão */
+        }
+
+        /* Estilos gerais da página */
+        body {
+            font-family: Arial, sans-serif; /* Fonte padrão */
+            padding: 2rem; /* Espaçamento interno ao redor do conteúdo */
+        }
+
+        /* ===== DESAFIO 1: LAYOUT DE DASHBOARD ===== */
+        .dashboard {
+            display: grid; /* Ativa o CSS Grid */
+            grid-template-columns: 250px 1fr; /* 2 colunas: sidebar fixa e conteúdo flexível */
+            grid-template-rows: 80px 1fr 60px; /* 3 linhas: header, conteúdo e footer */
+            grid-template-areas: /* Define áreas nomeadas do grid */
+                "sidebar header"
+                "sidebar main"
+                "sidebar footer";
+            min-height: 100vh; /* Altura mínima igual à altura da tela */
+            gap: 1rem; /* Espaço entre elementos do grid */
+            margin-bottom: 3rem; /* Margem inferior para separar componentes */
+        }
+
+        /* Estilos da barra lateral */
+        .sidebar {
+            width: 250px;                   /* Largura fixa para a barra lateral */
+            background-color: #333;         /* Cor de fundo escura */
+            color: white;                   /* Cor do texto branca */
+            padding: 20px;                  /* Espaçamento interno */
+            position: fixed;                /* Deixa a barra lateral fixa na tela */
+            top: 0;                         /* Fixa no topo da tela */
+            left: 0;                        /* Fixa na borda esquerda */
+            height: 100%;                   /* A barra lateral ocupa toda a altura da tela */
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3); /* Sombra na borda direita da barra */
+        }
+
+        .sidebar ul {
+            list-style: none;               /* Remove os marcadores da lista */
+            padding: 0;                     /* Remove o padding padrão */
+        }
+
+        /* Estilos para cada item de menu */
+        .sidebar ul li {
+            padding: 15px;                  /* Espaçamento interno dos itens */
+            margin: 10px 0;                 /* Espaçamento entre os itens */
+            background-color: #444;         /* Cor de fundo para cada item */
+            border-radius: 5px;             /* Bordas arredondadas para os itens */
+            cursor: pointer;                /* Mostra o cursor de mão quando passa sobre os itens */
+            transition: background-color 0.3s ease; /* Transição suave para a cor de fundo */
+        }
+
+                /* Estilo para o item do menu quando passar o mouse */
+        .sidebar ul li:hover {
+            background-color: #555;         /* Muda a cor de fundo ao passar o mouse */
+        }
+
+        /* Estilos do cabeçalho */
+        .header {
+            grid-area: header; /* Posiciona na área definida */
+            background: #3498db; /* Cor de fundo azul */
+            padding: 1rem; /* Espaçamento interno */
+        }
+
+        /* Estilos do conteúdo principal */
+        .main-content {
+            grid-area: main; /* Posiciona na área definida */
+            display: grid; /* Cria sub-grid */
+            gap: 1rem; /* Espaço entre elementos do sub-grid */
+            padding: 1rem; /* Espaçamento interno */
+        }
+
+        /* Estilos do rodapé */
+        .footer {
+            grid-area: footer; /* Posiciona na área definida */
+            background: #34495e; /* Cor de fundo escura */
+            color: white; /* Cor do texto */
+            padding: 1rem; /* Espaçamento interno */
+        }
+
+        /* ===== DESAFIO 2: CARDS RESPONSIVOS ===== */
+        .cards-container {
+            display: grid; /* Ativa o CSS Grid */
+            margin-left: 300px; /* se o sidebar tiver largura de 200px + padding */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Colunas responsivas */
+            gap: 2rem; /* Espaço entre cards */
+            margin-bottom: 2rem; /* Margem inferior para separar componentes */
+        }
+
+        /* Estilos individuais dos cards */
+        .card {
+            background: white; /* Fundo branco */
+            border-radius: 10px; /* Bordas arredondadas */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Sombra sutil */
+            padding: 1.5rem; /* Espaçamento interno */
+            transition: transform 0.3s ease; /* Animação suave */
+        }
+
+        /* Efeito de hover nos cards */
+        .card:hover {
+            transform: translateY(-5px); /* Levanta o card 5px */
+        }
+
+        /* ===== DESAFIO 3: GRIDS ANINHADOS ===== */
+        .stats-grid {
+            display: grid; /* Ativa o CSS Grid */
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Colunas responsivas */
+            gap: 1rem; /* Espaço entre elementos */
+        }
+
+        /* Estilos dos itens de estatística */
+        .stat-item {
+            background: #ecf0f1; /* Cor de fundo cinza claro */
+            padding: 1rem; /* Espaçamento interno */
+            border-radius: 8px; /* Bordas arredondadas */
+            display: grid; /* Cria sub-grid */
+            grid-template-columns: 50px 1fr; /* 2 colunas: ícone e conteúdo */
+            align-items: center; /* Centraliza verticalmente */
+            gap: 1rem; /* Espaço entre colunas */
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) { /* Media query para dispositivos móveis */
+            .dashboard {
+                grid-template-columns: 1fr; /* 1 coluna única */
+                grid-template-rows: auto; /* Alturas automáticas */
+                grid-template-areas: /* Reorganiza as áreas */
+                    "header"
+                    "sidebar"
+                    "main"
+                    "footer";
+            }
+
+            /* Ajusta cards para 1 coluna */
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            /* Ajusta estatísticas para 1 coluna */
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
